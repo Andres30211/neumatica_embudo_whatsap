@@ -35,12 +35,12 @@ public class CorsConfig {
          */
         configuration.setAllowedMethods(
                 List.of(
-                        "GET",
+                		"GET",
                         "POST",
                         "PUT",
-                        "PATCH",
                         "DELETE",
-                        "OPTIONS"
+                        "OPTIONS",
+                        "PATCH"
                 )
         );
 
@@ -52,11 +52,17 @@ public class CorsConfig {
          */
         configuration.setAllowedHeaders(
                 List.of(
-                        "Authorization",
+                		"Authorization",
                         "Content-Type",
-                        "Accept"
+                        "Accept",
+                        "Origin",
+                        "ngsw-bypass"
                 )
         );
+        
+        configuration.setExposedHeaders(List.of(
+                "Authorization"
+            ));
 
         /*
          * Permitimos que el navegador envíe
